@@ -1,0 +1,2 @@
+event_id,asset,service,severity,event_type,decision
+SYNTH-0001,LAB-99,UnknownService,critical,port_scan,auto_close

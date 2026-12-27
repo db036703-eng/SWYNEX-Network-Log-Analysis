@@ -1,0 +1,41 @@
+============================================================
+TASK 2 - VALIDATION SUITE EXECUTION LOG (T01-T06)
+============================================================
+Timestamp (local): 2026-12-27T09:51:18
+Python version   : 3.12.10 (standard library only)
+Project root     : C:/Users/ASUS/Downloads/Task-02-Network-Log-Analysis
+
+[T01] PASS - Normal input
+  Expected: Exit code 0; 24 input rows preserved in outputs; asset counts LAB-01=8, LAB-02=10, LAB-03=6 (sum=24); all 6 original fields intact; all 24 rows have confirmed_fp_status=unverified_insufficient_context (confirmed_fp_count=0); low_severity_allowed_review_candidate count=3; every triage_label token belongs strictly to the approved label set.
+  Observed: Exit code=0; output_rows=24; assets={'LAB-01': 8, 'LAB-02': 10, 'LAB-03': 6}; asset_sum=24; orig_6_cols_present=True; all_confirmed_fp_status_unverified=True; confirmed_fp_count=0; lsa_ids=['EVENT-0001', 'EVENT-0010', 'EVENT-0015']; unexpected_tokens=[].
+
+[T02] PASS - Missing or empty input
+  Expected: Non-zero exit code (2) and explicit MISSING_INPUT error for non-existent file; non-zero exit code (2) and explicit EMPTY_DATA error for header-only synthetic CSV; no fabricated output rows.
+  Observed: Missing file: exit=2, has_MISSING_INPUT=True, output_created=False; Header-only CSV: exit=2, has_EMPTY_DATA=True, output_created=False.
+  Case 2a stderr: ============================================================ | TASK 2 - NETWORK LOG ANALYSIS VALIDATION FAILURE | ============================================================ | Error code : MISSING_INPUT | Message    : Input file does not exist: C:\Users\ASUS\Downloads\Task-02-Network-Log-Analysis\data\synthetic_test_inputs\DOES_NOT_EXIST_T02.csv
+  Case 2b stderr: ============================================================ | TASK 2 - NETWORK LOG ANALYSIS VALIDATION FAILURE | ============================================================ | Error code : EMPTY_DATA | Message    : Input file contains header row only and 0 data rows: C:\Users\ASUS\Downloads\Task-02-Network-Log-Analysis\data\synthetic_test_inputs\T02_empty_header_only.csv
+
+[T03] PASS - Constraint violation
+  Expected: All 4 synthetic invalid fixtures rejected with exit code 2, explicit error code (SCHEMA_MISMATCH / CONSTRAINT_VIOLATION), and zero output files generated.
+  Observed: missing_column(exit=2,code_match=True,msg_match=True,out=False); duplicate_event_id(exit=2,code_match=True,msg_match=True,out=False); blank_event_id(exit=2,code_match=True,msg_match=True,out=False); invalid_categorical(exit=2,code_match=True,msg_match=True,out=False)
+    missing_column: ============================================================ | TASK 2 - NETWORK LOG ANALYSIS VALIDATION FAILURE | ============================================================ | Error code : SCHEMA_MISMATCH | Message    : Header mismatch against data dictionary: missing_columns=['decision'] |   - missing_columns=['decision']
+    duplicate_event_id: ============================================================ | TASK 2 - NETWORK LOG ANALYSIS VALIDATION FAILURE | ============================================================ | Error code : CONSTRAINT_VIOLATION | Message    : Found 1 constraint violation(s) in C:\Users\ASUS\Downloads\Task-02-Network-Log-Analysis\data\synthetic_test_inputs\T03_duplicate_event_id.csv |   - line 3: duplicate event_id 'SYNTH-0001' (first seen on line 2)
+    blank_event_id: ============================================================ | TASK 2 - NETWORK LOG ANALYSIS VALIDATION FAILURE | ============================================================ | Error code : CONSTRAINT_VIOLATION | Message    : Found 1 constraint violation(s) in C:\Users\ASUS\Downloads\Task-02-Network-Log-Analysis\data\synthetic_test_inputs\T03_blank_event_id.csv |   - line 2: blank/empty value in required field 'event_id'
+    invalid_categorical: ============================================================ | TASK 2 - NETWORK LOG ANALYSIS VALIDATION FAILURE | ============================================================ | Error code : CONSTRAINT_VIOLATION | Message    : Found 5 constraint violation(s) in C:\Users\ASUS\Downloads\Task-02-Network-Log-Analysis\data\synthetic_test_inputs\T03_invalid_categorical.csv |   - line 2: invalid value 'LAB-99' in 'asset' (allowed: ['LAB-01', 'LAB-02', 'LAB-03']) |   - line 2: invalid value 'UnknownService' in 'service' (allowed: ['Consultation', 'Installation', 'Repair']) |   - line 2: invalid value 'critical' in 'severity' (allowed: ['high', 'medium', 'low']) |   - line 2: invalid value 'port_scan' in 'event_type' (allowed: ['access_denied', 'configuration_change', 'login']) |   - line 2: invalid value 'auto_close' in 'decision' (allowed: ['allow', 'deny', 'review'])
+
+[T04] PASS - Identical non-ID attribute candidate detection
+  Expected: EVENT-0019 and EVENT-0023 both retained (not dropped), flagged as identical non-ID attribute candidates (is_non_id_duplicate=True, duplicate_group=DUP-01, data_anomaly_candidate, NOT confirmed duplicates); no other rows flagged.
+  Observed: total_rows=24; candidate_ids=['EVENT-0019', 'EVENT-0023']; groups=['DUP-01']; all_tagged_data_anomaly_candidate=True; marked_not_confirmed_duplicate=True.
+
+[T05] PASS - Exact count and summary reconciliation
+  Expected: Independent recount directly from data/raw/practice-data.csv matches summary_by_asset.csv (TOTAL and per-asset), summary_distributions.csv (every field sums to 24), and cross_tabs.csv (every table sums to 24), and flagged_unique + unverified_only == total_alerts per asset.
+  Observed: raw_rows=24; dist_fields_checked=7 (all sum to 24); cross_tab_tables_checked=10 (all sum to 24); mismatches=0.
+
+[T06] PASS - Text ID preservation and original file hash immutability
+  Expected: All 24 event_id values remain exact strings EVENT-0001..EVENT-0024; original 6 fields match practice-data.csv verbatim for every row; SHA-256 hashes of task 2.zip and all 6 data/raw/* files match pre-run baseline.
+  Observed: ids_exact_EVENT-0001_to_0024=True; all_6_orig_fields_verbatim=True; files_hashed=7; hash_differences=0.
+
+============================================================
+TOTAL TESTS: 6 | PASSED: 6 | FAILED: 0
+RESULTS CSV: outputs/validation_results.csv
+============================================================

@@ -1,0 +1,2 @@
+event_id,asset,service,severity,event_type
+SYNTH-0001,LAB-01,Installation,low,login

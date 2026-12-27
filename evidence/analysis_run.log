@@ -1,0 +1,29 @@
+============================================================
+TASK 2 - NETWORK LOG ANALYSIS EXECUTION LOG
+============================================================
+Timestamp (local): 2026-12-27T09:50:55
+Python version   : 3.12.10 (standard library only)
+Input file       : data/raw/practice-data.csv
+Dictionary file  : data/raw/data-dictionary.csv
+Output directory : outputs
+Strict domains   : True
+Input SHA-256    : 91B91B6D21903E30157F15B1BF9D56B18D138896828DA7430A3E1BE3B749F61E
+Dict SHA-256     : B743808F77BADC9906BE1045E3C344709AAB7A58878C8952A5EABF5837D2EA38
+Expected fields  : ['event_id', 'asset', 'service', 'severity', 'event_type', 'decision']
+Records loaded   : 24 (all passed schema & constraint checks)
+
+SUMMARY BY ASSET:
+  LAB-01: total= 8 ( 33.33%), sev[H/M/L]=3/3/2, evt[AD/CC/LG]=3/4/1, dec[A/D/R]=1/2/5, flags[LSA=0,AN=3,Uniq=3,UnvOnly=5,ConfFP=0]
+  LAB-02: total=10 ( 41.67%), sev[H/M/L]=4/0/6, evt[AD/CC/LG]=4/3/3, dec[A/D/R]=5/1/4, flags[LSA=3,AN=3,Uniq=5,UnvOnly=5,ConfFP=0]
+  LAB-03: total= 6 ( 25.00%), sev[H/M/L]=3/1/2, evt[AD/CC/LG]=1/4/1, dec[A/D/R]=1/2/3, flags[LSA=0,AN=0,Uniq=0,UnvOnly=6,ConfFP=0]
+   TOTAL: total=24 (100.00%), sev[H/M/L]=10/4/10, evt[AD/CC/LG]=8/11/5, dec[A/D/R]=7/5/12, flags[LSA=3,AN=6,Uniq=8,UnvOnly=16,ConfFP=0]
+
+IDENTICAL NON-ID CANDIDATES (NOT CONFIRMED DUPLICATES): DUP-01: EVENT-0019,EVENT-0023 {'asset': 'LAB-01', 'service': 'Consultation', 'severity': 'medium', 'event_type': 'configuration_change', 'decision': 'review'}
+RECONCILIATION   : sum(asset totals)=24 == 24 == input rows (24)
+OUTPUT FILES WRITTEN:
+  - outputs/alerts_by_asset_detail.csv (6541 bytes)
+  - outputs/summary_by_asset.csv (578 bytes)
+  - outputs/summary_distributions.csv (734 bytes)
+  - outputs/cross_tabs.csv (5653 bytes)
+  - outputs/data_quality_report.csv (1455 bytes)
+STATUS: COMPLETED SUCCESSFULLY

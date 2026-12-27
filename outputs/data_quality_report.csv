@@ -1,0 +1,12 @@
+check_id,check_name,status,count_or_value,details
+DQ-01,Record count,INFO,24,Total valid data rows read (excluding header)
+DQ-02,Column count matches dictionary,PASS,6,"Fields: event_id, asset, service, severity, event_type, decision"
+DQ-03,Missing or blank cells,PASS,0,Zero blank/empty values across all rows and columns
+DQ-04,Leading/trailing whitespace issues,PASS,0,Zero whitespace-padded values across all rows and columns
+DQ-05,Unique event_id integrity,PASS,24,All event_id values are unique and preserved as text
+DQ-06,event_id format (EVENT-####),PASS,True,All event_id values match ^EVENT-\d{4}$: True
+DQ-07,event_id sequential order,PASS,True,Matches EVENT-0001..EVENT-0024 in input order: True
+DQ-08,Exact full-row duplicates,PASS,0,Duplicate rows across all 6 fields including event_id
+DQ-09,Identical non-ID attribute candidates (not confirmed duplicates),WARN,1 group(s) / 2 rows (1 extra),"Candidate only (not confirmed duplicate; timestamps/users/IPs absent): DUP-01: EVENT-0019,EVENT-0023 {'asset': 'LAB-01', 'service': 'Consultation', 'severity': 'medium', 'event_type': 'configuration_change', 'decision': 'review'}"
+DQ-10,Contradictory access_denied + allow (data anomaly / investigation candidates),WARN,2,"Events: EVENT-0024, EVENT-0001"
+DQ-11,Confirmed false positives determinable,INFO,0,"No ground truth, IP, timestamp, user, or change-ticket context supplied; all 24 records remain unverified_insufficient_context"

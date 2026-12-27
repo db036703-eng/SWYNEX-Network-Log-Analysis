@@ -1,0 +1,5 @@
+asset,total_alerts,pct_of_total,sev_high,sev_medium,sev_low,evt_access_denied,evt_configuration_change,evt_login,dec_allow,dec_deny,dec_review,svc_consultation,svc_installation,svc_repair,low_severity_allowed_review_candidate_flags,data_anomaly_candidate_flags,flagged_unique_records,unverified_only_records,identical_non_id_candidate_records,confirmed_fp_count
+LAB-01,8,33.33,3,3,2,3,4,1,1,2,5,6,2,0,0,3,3,5,2,0
+LAB-02,10,41.67,4,0,6,4,3,3,5,1,4,2,5,3,3,3,5,5,0,0
+LAB-03,6,25.00,3,1,2,1,4,1,1,2,3,0,2,4,0,0,0,6,0,0
+TOTAL,24,100.00,10,4,10,8,11,5,7,5,12,8,9,7,3,6,8,16,2,0
